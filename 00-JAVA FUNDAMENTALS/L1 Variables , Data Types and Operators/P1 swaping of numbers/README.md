@@ -1,172 +1,305 @@
-# Java Number Swapping --- 3 Ways
+# Java Number Swapping – 3 Different Approaches
 
-A visual, step-by-step guide to swapping two integer values in Java.
+> A visual and practical guide to swapping two numbers in Java using three different techniques.
 
-> **Goal:** Start with `a = 20` and `b = 30`, then finish with `a = 30`
-> and `b = 20`.
+![Java](https://img.shields.io/badge/Language-Java-orange?style=for-the-badge&logo=java)
+![Topic](https://img.shields.io/badge/Topic-Variables%20%26%20Operators-blue?style=for-the-badge)
+![Level](https://img.shields.io/badge/Level-Beginner-green?style=for-the-badge)
 
-## Contents
+---
 
--   [1. Swap using a temporary
-    variable](#1-swap-using-a-temporary-variable)
--   [2. Swap using addition and
-    subtraction](#2-swap-using-addition-and-subtraction)
--   [3. Swap using bitwise XOR](#3-swap-using-bitwise-xor)
--   [Compare the three methods](#compare-the-three-methods)
--   [Try it yourself](#try-it-yourself)
+## 📌 Problem Statement
 
-------------------------------------------------------------------------
+Given two integer variables:
 
-## The starting point
-
-``` java
+```java
 int a = 20;
 int b = 30;
 ```
 
-``` text
- a ──► 20          b ──► 30
-```
+Swap their values without changing the original numbers permanently.
 
-We want to exchange the values without losing either original number.
+**Expected result:**
 
-## 1. Swap using a temporary variable
+| Variable | Before Swapping | After Swapping |
+|:---:|:---:|:---:|
+| `a` | 20 | 30 |
+| `b` | 30 | 20 |
 
-This is the clearest and most commonly recommended approach.
+We will explore three approaches:
 
-### Code
+1. Swapping using a temporary variable.
+2. Swapping using addition and subtraction.
+3. Swapping using bitwise XOR.
 
-``` java
+---
+
+## 📚 Table of Contents
+
+- [1. Using a Temporary Variable](#1-using-a-temporary-variable)
+- [2. Using Addition and Subtraction](#2-using-addition-and-subtraction)
+- [3. Using Bitwise XOR](#3-using-bitwise-xor)
+- [4. Comparison of All Three Methods](#4-comparison-of-all-three-methods)
+- [5. Practice Challenges](#5-practice-challenges)
+- [6. Complete Java Program](#6-complete-java-program)
+- [7. Key Takeaways](#7-key-takeaways)
+
+---
+
+# 1. Using a Temporary Variable
+
+### 💡 Concept
+
+This is the simplest and most commonly recommended approach.
+
+We introduce a third variable called `temp` to temporarily store one of the original values.
+
+### Java Code
+
+```java
 int a = 20;
 int b = 30;
 
-int temp = a;  // Save the original value of a
-a = b;         // Copy b into a
-b = temp;      // Put the saved value into b
+int temp = a;
+a = b;
+b = temp;
 
 System.out.println("a = " + a);
 System.out.println("b = " + b);
 ```
 
-### Visual walkthrough
+### 🔍 Step-by-Step Dry Run
 
-  Step    Statement      `a`   `b`   `temp`
-  ------- ------------ ----- ----- --------
-  Start   ---             20    30      ---
-  1       `temp = a`      20    30       20
-  2       `a = b`         30    30       20
-  3       `b = temp`      30    20       20
+| Step | Operation | a | b | temp |
+|:---:|---|:---:|:---:|:---:|
+| Initial | Original values | 20 | 30 | - |
+| 1 | `temp = a` | 20 | 30 | 20 |
+| 2 | `a = b` | 30 | 30 | 20 |
+| 3 | `b = temp` | 30 | 20 | 20 |
 
-``` text
-Before:       temp = a       a = b         b = temp
+### Visual Explanation
 
- a = 20       temp = 20      a = 30        b = 20
- b = 30       b = 30         b = 30        a = 30
+```text
+INITIAL VALUES
+
+    a = 20          b = 30
+
+
+STEP 1: temp = a
+
+    temp = 20       a = 20       b = 30
+
+
+STEP 2: a = b
+
+    temp = 20       a = 30       b = 30
+
+
+STEP 3: b = temp
+
+    temp = 20       a = 30       b = 20
+
+
+FINAL RESULT
+
+    a = 30          b = 20
 ```
 
-**Why it works:** `temp` protects the original value of `a` before `a`
-is overwritten.
+### Why does it work?
 
-```{=html}
+The temporary variable protects the original value of `a` before we overwrite it.
+
+Without `temp`, the original value could be lost.
+
 <details>
+<summary><strong>🧠 Test Your Understanding</strong></summary>
+
+**Question:** What would happen if we directly wrote:
+
+```java
+a = b;
+b = a;
 ```
-```{=html}
-<summary>
-```
-`<strong>`{=html}Think about it`</strong>`{=html} --- What would happen
-if we wrote `<code>`{=html}a = b`</code>`{=html} first?
-```{=html}
-</summary>
-```
-The original value of `a` (20) would be lost. Both variables would
-contain 30, so we would no longer know what value should be placed into
-`b`.
-```{=html}
+
+**Answer:**
+
+Both variables would contain `30`.
+
+Why?
+
+- First, `a` becomes `30`.
+- Then, `b` receives the new value of `a`, which is also `30`.
+
+The original value `20` is lost.
+
 </details>
-```
 
-------------------------------------------------------------------------
+---
 
-## 2. Swap using addition and subtraction
+# 2. Using Addition and Subtraction
 
-This method uses arithmetic operations and does not declare a third
-variable.
+### 💡 Concept
 
-### Code
+In this approach, we swap two numbers without declaring a third variable.
 
-``` java
+We use mathematical operations to recover the original values.
+
+### Java Code
+
+```java
 int a = 20;
 int b = 30;
 
-a = a + b;  // a = 50
-b = a - b;  // b = 20
-a = a - b;  // a = 30
+a = a + b;
+b = a - b;
+a = a - b;
 
 System.out.println("a = " + a);
 System.out.println("b = " + b);
 ```
 
-### Visual walkthrough
+### 🔍 Step-by-Step Dry Run
 
-  Step    Calculation                 `a`   `b`
-  ------- ------------------------- ----- -----
-  Start   ---                          20    30
-  1       `a = a + b` → `20 + 30`      50    30
-  2       `b = a - b` → `50 - 30`      50    20
-  3       `a = a - b` → `50 - 20`      30    20
+| Step | Calculation | a | b |
+|:---:|---|:---:|:---:|
+| Initial | Original values | 20 | 30 |
+| 1 | `a = 20 + 30` | 50 | 30 |
+| 2 | `b = 50 - 30` | 50 | 20 |
+| 3 | `a = 50 - 20` | 30 | 20 |
 
-``` text
-Start             Step 1             Step 2             Step 3
-a = 20            a = 50             a = 50             a = 30
-b = 30            b = 30             b = 20             b = 20
-                  └─ 20 + 30         └─ 50 - 30         └─ 50 - 20
+### Visual Explanation
+
+```text
+INITIAL
+
+    a = 20
+    b = 30
+
+
+STEP 1: a = a + b
+
+    a = 20 + 30
+    a = 50
+
+    a = 50
+    b = 30
+
+
+STEP 2: b = a - b
+
+    b = 50 - 30
+    b = 20
+
+    a = 50
+    b = 20
+
+
+STEP 3: a = a - b
+
+    a = 50 - 20
+    a = 30
+
+    a = 30
+    b = 20
+
+
+FINAL RESULT
+
+    a = 30
+    b = 20
 ```
 
-**The idea:** 1. Add both values and store the total in `a`. 2. Subtract
-the old `b` from the total to recover the old `a` in `b`. 3. Subtract
-the new `b` from the total to recover the old `b` in `a`.
+### Understanding the Logic
 
-```{=html}
+Let's understand what happens mathematically.
+
+**Step 1:**
+
+```text
+a = a + b
+a = 20 + 30
+a = 50
+```
+
+We store the sum of both original values in `a`.
+
+**Step 2:**
+
+```text
+b = a - b
+b = 50 - 30
+b = 20
+```
+
+We recover the original value of `a` and store it in `b`.
+
+**Step 3:**
+
+```text
+a = a - b
+a = 50 - 20
+a = 30
+```
+
+We recover the original value of `b` and store it in `a`.
+
 <details>
+<summary><strong>⚠️ Important Limitation: Integer Overflow</strong></summary>
+
+Java's `int` data type has a fixed range:
+
+```text
+-2,147,483,648 to 2,147,483,647
 ```
-```{=html}
-<summary>
-```
-`<strong>`{=html}Important limitation`</strong>`{=html} --- Can addition
-overflow?
-```{=html}
-</summary>
-```
-Yes. Java `int` has a fixed range. If `a + b` exceeds that range, the
-result overflows and this swap will not work as intended. For that
-reason, this is not the safest general-purpose approach.
-```{=html}
+
+If the addition exceeds this range, integer overflow occurs.
+
+Consequently, the arithmetic swapping method may produce incorrect results.
+
+For production code, prefer the temporary-variable approach.
+
 </details>
+
+---
+
+# 3. Using Bitwise XOR
+
+### 💡 Concept
+
+This approach uses the bitwise XOR operator (`^`).
+
+Unlike arithmetic swapping, XOR works directly with the binary representation of numbers.
+
+To understand it, we first need to understand how XOR operates.
+
+## Understanding the XOR Operator
+
+XOR stands for **Exclusive OR**.
+
+It compares two bits and returns:
+
+- `1` when both bits are different.
+- `0` when both bits are the same.
+
+### XOR Truth Table
+
+| A | B | A ^ B |
+|:---:|:---:|:---:|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
+
+**Remember:**
+
+```text
+SAME      → 0
+DIFFERENT → 1
 ```
 
-------------------------------------------------------------------------
+## Java Code
 
-## 3. Swap using bitwise XOR
-
-XOR is written with the caret symbol: `^`.
-
-For each pair of bits, XOR gives `1` when the bits are different and `0`
-when they are the same.
-
-### XOR truth table
-
-    First bit   Second bit   Result
-  ----------- ------------ --------
-            0            0        0
-            0            1        1
-            1            0        1
-            1            1        0
-
-**Memory tip:** Same → `0`; different → `1`.
-
-### Code
-
-``` java
+```java
 int a = 20;
 int b = 30;
 
@@ -178,194 +311,343 @@ System.out.println("a = " + a);
 System.out.println("b = " + b);
 ```
 
-### Visual walkthrough with binary values
+## 🔍 Step-by-Step Binary Explanation
 
-For a compact illustration, write the values using five bits:
+Let's convert our decimal numbers into binary.
 
-``` text
-20 = 10100
-30 = 11110
+```text
+Decimal       Binary
+
+  20       =  10100
+  30       =  11110
 ```
 
-  Step    Operation     Binary calculation          Decimal result   `a`   `b`
-  ------- ------------- ------------------------- ---------------- ----- -----
-  Start   ---           ---                                    ---    20    30
-  1       `a = a ^ b`   `10100 ^ 11110 = 01010`                 10    10    30
-  2       `b = a ^ b`   `01010 ^ 11110 = 10100`                 20    10    20
-  3       `a = a ^ b`   `01010 ^ 10100 = 11110`                 30    30    20
+### Step 1: `a = a ^ b`
 
-### Why does XOR swapping work?
+Perform XOR between the original values.
 
-Three useful XOR identities explain the trick:
+```text
+     a = 20  →  10100
+     b = 30  →  11110
+                 -----
+     XOR     →  01010
 
-``` text
+     Decimal result = 10
+```
+
+Now:
+
+```text
+a = 10
+b = 30
+```
+
+### Step 2: `b = a ^ b`
+
+Now XOR the updated `a` with the original `b`.
+
+```text
+     a = 10  →  01010
+     b = 30  →  11110
+                 -----
+     XOR     →  10100
+
+     Decimal result = 20
+```
+
+Now:
+
+```text
+a = 10
+b = 20
+```
+
+### Step 3: `a = a ^ b`
+
+Perform XOR one more time.
+
+```text
+     a = 10  →  01010
+     b = 20  →  10100
+                 -----
+     XOR     →  11110
+
+     Decimal result = 30
+```
+
+Final values:
+
+```text
+a = 30
+b = 20
+```
+
+### Complete XOR Dry Run
+
+| Step | Operation | Binary Result | a | b |
+|:---:|---|:---:|:---:|:---:|
+| Initial | Original values | - | 20 | 30 |
+| 1 | `a = a ^ b` | `01010` | 10 | 30 |
+| 2 | `b = a ^ b` | `10100` | 10 | 20 |
+| 3 | `a = a ^ b` | `11110` | 30 | 20 |
+
+## Why Does XOR Swapping Work?
+
+Three important XOR properties explain the entire technique.
+
+**Property 1:**
+
+```text
 x ^ x = 0
+```
+
+A number XORed with itself produces zero.
+
+**Property 2:**
+
+```text
 x ^ 0 = x
+```
+
+A number XORed with zero remains unchanged.
+
+**Property 3:**
+
+```text
 x ^ y = y ^ x
 ```
 
-XOR is also associative, so:
+XOR is commutative, meaning the operands can be exchanged.
 
-``` text
+It is also associative:
+
+```text
 (x ^ y) ^ y
+
 = x ^ (y ^ y)
+
 = x ^ 0
+
 = x
 ```
 
-Now follow the three assignments:
+This is the mathematical reason the original values can be recovered.
 
-1.  `a = a ^ b` stores a combined bit pattern in `a`.
-2.  `b = a ^ b` cancels the original `b` from that pattern, leaving the
-    original `a` in `b`.
-3.  `a = a ^ b` cancels the original `a` from the pattern, leaving the
-    original `b` in `a`.
-
-**Important:** XOR swapping requires two distinct variables. If both
-expressions refer to the same storage location, the value becomes zero.
-It is also less readable than using a temporary variable.
-
-------------------------------------------------------------------------
-
-## Compare the three methods
-
-  ----------------------------------------------------------------------------
-  Method                 Uses a third      Main idea         Main caution
-                         variable?                           
-  ---------------------- ----------------- ----------------- -----------------
-  Temporary variable     Yes               Save one value,   Uses one extra
-                                           then exchange     variable
-
-  Addition/subtraction   No                Use the sum to    Integer overflow
-                                           recover each      
-                                           value             
-
-  XOR                    No                Use reversible    Less readable;
-                                           bitwise           variables must be
-                                           operations        distinct
-  ----------------------------------------------------------------------------
-
-### Which should you use?
-
--   **Real projects:** Prefer the temporary-variable method. It is
-    simple and easy for another developer to understand.
--   **Learning arithmetic:** Try addition/subtraction to understand how
-    values can be recovered from a sum.
--   **Learning bitwise operators or interview practice:** Understand XOR
-    swapping and its identities.
-
-------------------------------------------------------------------------
-
-## Try it yourself
-
-Change the starting values in each program and predict the final values
-before running it.
-
-```{=html}
 <details>
-```
-```{=html}
-<summary>
-```
-`<strong>`{=html}Challenge 1`</strong>`{=html} --- Arithmetic swap
-```{=html}
-</summary>
-```
-If `a = 8` and `b = 13`, what is the value of `a` after the first
-statement `a = a + b`?
+<summary><strong>🧠 Important Interview Question: Why can't we XOR the same variable?</strong></summary>
 
-```{=html}
-<details>
+Consider:
+
+```java
+int a = 20;
+
+a = a ^ a;
 ```
-```{=html}
-<summary>
+
+The result is:
+
+```text
+20 ^ 20 = 0
 ```
-Show answer
-```{=html}
-</summary>
-```
-`a = 21`, because `8 + 13 = 21`.
-```{=html}
+
+If both variables refer to the same storage location, the XOR swapping algorithm destroys the original value.
+
+Therefore, XOR swapping requires two distinct storage locations.
+
 </details>
-```
-```{=html}
-</details>
-```
-```{=html}
-<details>
-```
-```{=html}
-<summary>
-```
-`<strong>`{=html}Challenge 2`</strong>`{=html} --- XOR swap
-```{=html}
-</summary>
-```
-If `a = 5` and `b = 7`, what is the value of `a` after `a = a ^ b`?
 
-``` text
+---
+
+# 4. Comparison of All Three Methods
+
+| Feature | Temporary Variable | Addition/Subtraction | Bitwise XOR |
+|---|:---:|:---:|:---:|
+| Third variable | Yes | No | No |
+| Uses arithmetic | No | Yes | No |
+| Uses bitwise operators | No | No | Yes |
+| Easy to understand | Yes | Moderate | Moderate |
+| Integer overflow concern | No | Yes | No |
+| Recommended for production | Yes | No | Generally no |
+
+### Which Method Should You Use?
+
+**1. Temporary Variable**
+
+Best for real-world development.
+
+- Easy to understand.
+- Easy to maintain.
+- No arithmetic overflow issue.
+
+**2. Addition and Subtraction**
+
+Best for understanding arithmetic operations and practising variable manipulation.
+
+**3. Bitwise XOR**
+
+Best for learning bitwise operators and understanding binary manipulation.
+
+---
+
+# 5. Practice Challenges
+
+Test your understanding before checking the answers.
+
+<details>
+<summary><strong>Challenge 1 – Arithmetic Swapping</strong></summary>
+
+Given:
+
+```java
+int a = 8;
+int b = 13;
+
+a = a + b;
+```
+
+What will be the value of `a`?
+
+<details>
+<summary>Show Answer</summary>
+
+```text
+a = 8 + 13
+
+a = 21
+```
+
+Answer: **21**
+
+</details>
+</details>
+
+<details>
+<summary><strong>Challenge 2 – XOR Swapping</strong></summary>
+
+Given:
+
+```java
+int a = 5;
+int b = 7;
+
+a = a ^ b;
+```
+
+What will be the value of `a`?
+
+<details>
+<summary>Show Answer</summary>
+
+```text
 5 = 0101
 7 = 0111
-    ----
-XOR 0010 = 2
+
+    0101
+  ^ 0111
+  ------
+    0010
 ```
 
-```{=html}
+Binary `0010` represents decimal `2`.
+
+Answer: **2**
+
+</details>
+</details>
+
 <details>
+<summary><strong>Challenge 3 – Predict the Output</strong></summary>
+
+```java
+int a = 15;
+int b = 25;
+
+int temp = a;
+a = b;
+b = temp;
+
+System.out.println(a + " " + b);
 ```
-```{=html}
-<summary>
+
+What will be printed?
+
+<details>
+<summary>Show Answer</summary>
+
+```text
+25 15
 ```
-Show answer
-```{=html}
-</summary>
-```
-`a = 2` (and `b` remains `7` at this step).
-```{=html}
+
 </details>
-```
-```{=html}
 </details>
-```
 
-------------------------------------------------------------------------
+---
 
-## Complete runnable Java example
+# 6. Complete Java Program
 
-Save this as `NumberSwap.java`:
+Below is a complete runnable example using the temporary-variable method.
 
-``` java
+Save the file as `NumberSwap.java`.
+
+```java
 public class NumberSwap {
+
     public static void main(String[] args) {
+
         int a = 20;
         int b = 30;
 
-        System.out.println("Before swapping: a = " + a + ", b = " + b);
+        System.out.println("Before Swapping:");
+        System.out.println("a = " + a);
+        System.out.println("b = " + b);
 
-        // Choose ONE method at a time.
-        // Method 1: Temporary variable
+        // Swapping using a temporary variable
+
         int temp = a;
         a = b;
         b = temp;
 
-        System.out.println("After swapping:  a = " + a + ", b = " + b);
+        System.out.println("\nAfter Swapping:");
+        System.out.println("a = " + a);
+        System.out.println("b = " + b);
     }
 }
 ```
 
-Expected output:
+### Expected Output
 
-``` text
-Before swapping: a = 20, b = 30
-After swapping:  a = 30, b = 20
+```text
+Before Swapping:
+a = 20
+b = 30
+
+After Swapping:
+a = 30
+b = 20
 ```
 
-To test the other methods, reset `a` and `b` to their original values
-and replace the three temporary-variable statements with the
-corresponding method above.
+To experiment with the other two approaches, replace the three swapping statements with the corresponding arithmetic or XOR implementation.
 
-------------------------------------------------------------------------
+---
 
-**Key takeaway:** All three methods exchange two values. The
-temporary-variable method is usually the best choice for production
-code; arithmetic and XOR swaps are useful learning exercises.
+# 7. Key Takeaways
+
+| Concept | What We Learned |
+|---|---|
+| Temporary Variable | Stores an original value temporarily. |
+| Addition/Subtraction | Uses the sum to recover both original values. |
+| Bitwise XOR | Uses reversible binary operations to exchange values. |
+
+### Final Conclusion
+
+All three approaches achieve the same result, but they use different underlying concepts.
+
+**My recommendation:** Use the temporary-variable approach in actual Java development because readability and maintainability are more important than avoiding one extra variable.
+
+The other two approaches are valuable exercises for understanding arithmetic and bitwise operators.
+
+---
+
+**Happy Coding! ☕**
+
+*Java Fundamentals – Variables, Data Types and Operators*
